@@ -672,3 +672,87 @@
         }
 
         async function exportAndClear() {
+            const btn = document.getElementById('syncBtn');
+            btn.disabled = true;
+
+            const { data, error } = await db
+                .from('daily_logs')
+                .select('*')
+                .order('created_at', { ascending: true });
+
+            if (error) {
+                btn.disabled = false;
+                showToast('کێشە لە هێنانی داتا: ' + error.message, true);
+                return;
+            }
+            if (!data.length) {
+                btn.disabled = false;
+                showToast('هیچ تۆمارێک نییە، کڵاود بەتاڵە.', true);
+                return;
+            }
+            if (!confirm(`داگرتنی ${data.length} تۆمار بۆ لاپتۆپ و سڕینەوەیان لە کڵاود؟`)) {
+                btn.disabled = false;
+                return;
+            }
+
+            const headers = [
+                'id', 'date_local', 'time_local', 'created_at',
+                'fastpay', 'quickpay', 'cash', 'extra_cash_details', 'total_assets',
+                'fastpay_debt', 'quickpay_debt', 'extra_debts_details', 'total_debts',
+                'net_balance', 'note'
+            ];
+
+            const formatItems = list => (list || []).map(i => `${i.name}: ${i.amount}`).join(' | ');
+
+            const csvRows = [
+                headers.join(','),
+                ...data.map(row => {
+                    const dObj = new Date(row.created_at);
+                    const mapped = {
+                        ...row,
+                        date_local: toLocalDateKey(dObj),
+                        time_local: dObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                        extra_cash_details: formatItems(row.extra_cash_list),
+                        extra_debts_details: formatItems(row.extra_debts_list)
+                    };
+                    return headers.map(h => JSON.stringify(mapped[h] ?? '')).join(',');
+                })
+            ];
+
+            const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            const dateStr = toLocalDateKey(new Date());
+            a.href = url;
+            a.download = `yad_shop_backup_${dateStr}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const syncedIds = data.map(r => r.id);
+            const { error: delError } = await db
+                .from('daily_logs')
+                .delete()
+                .in('id', syncedIds);
+
+            btn.disabled = false;
+
+            if (delError) {
+                showToast('فایلەکە دابەزی بەڵام سڕینەوەی کڵاود سەرکەوتوو نەبوو: ' + delError.message, true);
+                return;
+            }
+
+            showToast(`${syncedIds.length} تۆمار پاشەکەوت کرا و کڵاود پاککرایەوە!`);
+            await loadHistory();
+        }
+
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+        addRow('extraCashList', 'ناو یان سەرچاوە');
+        addRow('extraDebtsList', 'ناوی قەرزدار');
+        loadHistory();
+    </script>
+</body>
+</html>
