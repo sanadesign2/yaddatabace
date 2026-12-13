@@ -7,127 +7,188 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
-            --bg: #0b0d10;
-            --card: #15181e;
-            --input: #0e1015;
-            --border: #262b36;
-            --text: #f3f4f6;
-            --muted: #9ca3af;
-            --accent: #facc15;
-            --green: #22c55e;
-            --red: #ef4444;
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --surface-2: #262626;
+            --border: #303030;
+            --text: #e8eaed;
+            --muted: #9aa0a6;
+            --accent: #e5c158;
+            --green: #4ade80;
+            --red: #f87171;
         }
+
         * {
             box-sizing: border-box;
             font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
+
         body {
             background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 16px;
-            max-width: 560px;
+            padding: 14px 14px 40px;
+            max-width: 540px;
             margin-inline: auto;
             direction: rtl;
+            line-height: 1.45;
         }
-        header {
+
+        .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
             margin-bottom: 14px;
-            flex-wrap: wrap;
+            padding: 4px 2px;
         }
+
         h1 {
-            font-size: 1.25rem;
+            font-size: 1.18rem;
+            font-weight: 700;
             margin: 0;
-            color: var(--accent);
+            color: var(--text);
         }
-        .clock-box {
+
+        .top-meta {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
-        .live-clock {
-            font-size: 0.78rem;
-            color: var(--text);
-            background: var(--card);
+
+        .pill {
+            font-size: 0.74rem;
+            color: var(--muted);
+            background: var(--surface);
             border: 1px solid var(--border);
             padding: 5px 10px;
-            border-radius: 99px;
-            direction: ltr;
-        }
-        .badge {
-            font-size: 0.78rem;
-            color: var(--muted);
+            border-radius: 999px;
             font-weight: 600;
-            background: var(--card);
-            padding: 5px 11px;
-            border-radius: 99px;
-            border: 1px solid var(--border);
         }
-        .badge.ok { color: var(--green); border-color: rgba(34, 197, 94, 0.35); }
-        .badge.err { color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
+
+        .pill.clock {
+            direction: ltr;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pill.ok {
+            color: var(--green);
+            border-color: rgba(74, 222, 128, 0.28);
+        }
+
+        .pill.err {
+            color: var(--red);
+            border-color: rgba(248, 113, 113, 0.28);
+        }
 
         .card {
-            background: var(--card);
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-        .section-header {
+
+        .group-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin: 0 0 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin-bottom: 10px;
         }
-        .grid {
+
+        .group-title.spaced {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
-        .full { grid-column: span 2; }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .grid-2 .field,
+        .grid-3 .field {
+            margin-bottom: 0;
+        }
+
         label {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--muted);
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
+
         input {
             width: 100%;
-            background: var(--input);
+            min-height: 46px;
+            background: var(--bg);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 11px 12px;
-            border-radius: 10px;
-            font-size: 0.98rem;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 1rem;
             font-weight: 600;
             outline: none;
-            transition: border-color 0.15s;
+            transition: border-color 0.15s ease;
         }
-        input:focus { border-color: var(--accent); }
-        input[type="number"] { direction: ltr; text-align: right; }
-        input[type="date"] { direction: ltr; text-align: left; }
 
-        .sub-list {
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        input[type="number"] {
+            direction: ltr;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        input[type="date"] {
+            direction: ltr;
+            text-align: left;
+            min-height: 42px;
+            font-size: 0.88rem;
+        }
+
+        .extra-block {
             margin-top: 12px;
             padding-top: 12px;
             border-top: 1px dashed var(--border);
         }
-        .sub-header {
+
+        .extra-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.82rem;
-            font-weight: 700;
+            gap: 8px;
             margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
         }
-        .dyn-row {
+
+        .extra-row {
             display: grid;
-            grid-template-columns: 1.4fr 1fr auto;
+            grid-template-columns: 1.35fr 1fr 44px;
             gap: 8px;
             margin-bottom: 8px;
             align-items: center;
@@ -135,270 +196,350 @@
 
         button {
             border: none;
-            border-radius: 10px;
             font-weight: 700;
             cursor: pointer;
-            transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+            transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
         }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .add-btn {
-            background: #202530;
-            color: var(--accent);
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-add {
+            min-height: 32px;
+            padding: 4px 11px;
+            border-radius: 9px;
+            background: var(--surface-2);
+            color: var(--text);
             border: 1px solid var(--border);
-            padding: 5px 10px;
-            border-radius: 8px;
             font-size: 0.78rem;
         }
-        .add-btn:hover { border-color: var(--accent); }
 
-        .rm-btn {
+        .btn-add:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-remove {
+            width: 44px;
+            height: 46px;
+            border-radius: 12px;
             background: transparent;
+            color: var(--muted);
             border: 1px solid var(--border);
-            color: var(--red);
-            padding: 10px 12px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
         }
-        .save-btn {
-            width: 100%;
-            margin-top: 14px;
-            padding: 14px;
-            background: var(--accent);
-            color: #111;
-            font-size: 1rem;
-        }
-        .sync-btn {
-            width: 100%;
-            padding: 12px;
-            background: #202530;
-            border: 1px solid var(--border);
-            color: var(--text);
-            font-size: 0.88rem;
-            margin-top: 12px;
-        }
-        .sync-btn:hover { border-color: var(--accent); }
 
-        .filter-bar {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
+        .btn-remove:hover {
+            color: var(--red);
+            border-color: rgba(248, 113, 113, 0.4);
         }
-        .quick-filters {
+
+        .totals-strip {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
         }
-        .chip-btn {
-            background: var(--input);
+
+        .total-cell {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .total-cell span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+
+        .total-cell strong {
+            font-size: 1.02rem;
+            direction: ltr;
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .c-green { color: var(--green); }
+        .c-red { color: var(--red); }
+        .c-gold { color: var(--accent); }
+
+        .btn-primary {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 14px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #141414;
+            font-size: 0.98rem;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.92;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 12px;
+            border-radius: 12px;
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-size: 0.86rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .chip {
+            min-height: 38px;
+            border-radius: 10px;
+            background: var(--bg);
             color: var(--muted);
             border: 1px solid var(--border);
-            padding: 8px 10px;
-            border-radius: 9px;
             font-size: 0.8rem;
         }
-        .chip-btn.active {
-            background: rgba(250, 204, 21, 0.14);
+
+        .chip.active {
+            background: var(--surface-2);
             color: var(--accent);
             border-color: var(--accent);
         }
-        .date-picker-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
 
-        .day-summary {
-            background: var(--input);
+        .day-box {
+            background: var(--bg);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 10px 12px;
-            margin-bottom: 12px;
+            margin: 10px 0 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
+            color: var(--muted);
         }
 
-        .summary-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            text-align: center;
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-        }
-        .sum-box {
-            background: var(--input);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 6px;
-        }
-        .sum-box span {
-            display: block;
-            font-size: 0.74rem;
-            color: var(--muted);
-            margin-bottom: 3px;
-        }
-        .sum-box strong {
-            font-size: 1.05rem;
+        .day-box strong {
             direction: ltr;
             display: inline-block;
+            font-variant-numeric: tabular-nums;
         }
-        .green { color: var(--green); }
-        .red { color: var(--red); }
-        .gold { color: var(--accent); }
 
-        .log-item {
-            border-bottom: 1px solid var(--border);
+        .entry {
             padding: 12px 0;
+            border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 10px;
         }
-        .log-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .log-meta { font-size: 0.77rem; color: var(--muted); line-height: 1.5; }
-        .log-details { font-size: 0.9rem; margin: 4px 0; }
-        .tag-list { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+
+        .entry:last-child {
+            border-bottom: none;
+            padding-bottom: 2px;
+        }
+
+        .entry-time {
+            font-size: 0.75rem;
+            color: var(--muted);
+            direction: ltr;
+            text-align: right;
+        }
+
+        .entry-main {
+            font-size: 0.9rem;
+            margin: 3px 0;
+        }
+
+        .entry-sub {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
         .tag {
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             padding: 2px 8px;
-            border-radius: 6px;
-            background: var(--input);
+            border-radius: 999px;
+            background: var(--bg);
             border: 1px solid var(--border);
         }
-        .tag.cash-tag { color: var(--green); border-color: rgba(34, 197, 94, 0.35); }
-        .tag.debt-tag { color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
 
-        .del-btn {
+        .tag.plus { color: var(--green); }
+        .tag.minus { color: var(--red); }
+
+        .btn-del {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             background: transparent;
-            border: 1px solid var(--border);
             color: var(--muted);
-            border-radius: 8px;
-            padding: 6px 10px;
+            border: 1px solid var(--border);
             font-size: 0.8rem;
             flex-shrink: 0;
         }
-        .del-btn:hover { color: var(--red); border-color: var(--red); }
+
+        .btn-del:hover {
+            color: var(--red);
+            border-color: rgba(248, 113, 113, 0.4);
+        }
 
         .toast {
             position: fixed;
-            bottom: 20px;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--green);
-            color: #000;
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--accent);
             padding: 10px 18px;
-            border-radius: 99px;
+            border-radius: 999px;
+            font-size: 0.86rem;
             font-weight: 700;
-            font-size: 0.88rem;
             display: none;
             z-index: 99;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         }
     </style>
 </head>
 <body>
-    <header>
+    <div class="top-bar">
         <h1>حیساباتی دوکان</h1>
-        <div class="clock-box">
-            <span class="live-clock" id="liveClock">--:--:--</span>
-            <span class="badge" id="status">پەیوەندی دەبەسترێت...</span>
+        <div class="top-meta">
+            <span class="pill clock" id="liveClock">--:--</span>
+            <span class="pill" id="status">دەبەسترێت...</span>
         </div>
-    </header>
+    </div>
 
     <div class="card">
-        <div class="section-header gold">پارەی بەردەست</div>
-        <div class="grid">
-            <div>
-                <label>باڵانسی فاستپەی (FastPay)</label>
+        <div class="group-title">
+            <span>پارەی بەردەست</span>
+        </div>
+
+        <div class="grid-2 field">
+            <div class="field">
+                <label for="fastpay">فاستپەی (FastPay)</label>
                 <input type="number" step="any" inputmode="decimal" id="fastpay" placeholder="0" oninput="calc()">
             </div>
-            <div>
-                <label>باڵانسی کویکپەی (QuickPay)</label>
+            <div class="field">
+                <label for="quickpay">کویکپەی (QuickPay)</label>
                 <input type="number" step="any" inputmode="decimal" id="quickpay" placeholder="0" oninput="calc()">
-            </div>
-            <div class="full">
-                <label>پارەی کاش لە قاسە</label>
-                <input type="number" step="any" inputmode="decimal" id="cash" placeholder="0" oninput="calc()">
             </div>
         </div>
 
-        <div class="sub-list">
-            <div class="sub-header">
-                <span class="green">پارەی زیادە / دەرەکی (هی هاوڕێ یان شوێنی تر)</span>
-                <button type="button" class="add-btn" onclick="addRow('extraCashList', 'ناو یان سەرچاوە')">+ زیادکردن</button>
+        <div class="field">
+            <label for="cash">کاش لە قاسە</label>
+            <input type="number" step="any" inputmode="decimal" id="cash" placeholder="0" oninput="calc()">
+        </div>
+
+        <div class="extra-block">
+            <div class="extra-head">
+                <span>پارەی زیادە / دەرەکی (هاوڕێ یان سەرچاوەی تر)</span>
+                <button type="button" class="btn-add" onclick="addRow('extraCashList', 'ناو یان سەرچاوە')">+ زیادکردن</button>
             </div>
             <div id="extraCashList"></div>
         </div>
 
-        <div class="section-header gold" style="margin-top:18px;">قەرزەکان</div>
-        <div class="grid">
-            <div>
-                <label>قەرزی فاستپەی</label>
+        <div class="group-title spaced">
+            <span>قەرزەکان</span>
+        </div>
+
+        <div class="grid-3 field">
+            <div class="field">
+                <label for="fastpay_debt">قەرزی فاستپەی</label>
                 <input type="number" step="any" inputmode="decimal" id="fastpay_debt" placeholder="0" oninput="calc()">
             </div>
-            <div>
-                <label>قەرزی کویکپەی</label>
+            <div class="field">
+                <label for="quickpay_debt">قەرزی کویکپەی</label>
                 <input type="number" step="any" inputmode="decimal" id="quickpay_debt" placeholder="0" oninput="calc()">
+            </div>
+            <div class="field">
+                <label for="asia_debt">قەرزی ئاسیا (Asia)</label>
+                <input type="number" step="any" inputmode="decimal" id="asia_debt" placeholder="0" oninput="calc()">
             </div>
         </div>
 
-        <div class="sub-list">
-            <div class="sub-header">
-                <span class="red">قەرزە دەرەکییەکان (قەرزی هاوڕێ یان کەسانی تر)</span>
-                <button type="button" class="add-btn" onclick="addRow('extraDebtsList', 'ناوی قەرزدار')">+ زیادکردن</button>
+        <div class="extra-block">
+            <div class="extra-head">
+                <span>قەرزی کەسانی تر</span>
+                <button type="button" class="btn-add" onclick="addRow('extraDebtsList', 'ناوی کەسەکە')">+ زیادکردن</button>
             </div>
             <div id="extraDebtsList"></div>
         </div>
 
-        <div class="full" style="margin-top:12px;">
-            <label>تێبینی گشتی (ئارەزوومەندانە)</label>
-            <input type="text" id="note" placeholder="بۆ نموونە: حیساباتی کۆتایی ڕۆژ">
+        <div class="field" style="margin-top: 12px;">
+            <label for="note">تێبینی (ئارەزوومەندانە)</label>
+            <input type="text" id="note" placeholder="بۆ نموونە: داخستنی دوکان">
         </div>
 
-        <div class="summary-bar">
-            <div class="sum-box"><span>کۆی بەردەست</span><strong class="green" id="live_assets">0</strong></div>
-            <div class="sum-box"><span>کۆی قەرز</span><strong class="red" id="live_debts">0</strong></div>
-            <div class="sum-box"><span>سافی ماوە</span><strong class="gold" id="live_net">0</strong></div>
+        <div class="totals-strip">
+            <div class="total-cell">
+                <span>کۆی بەردەست</span>
+                <strong class="c-green" id="live_assets">0</strong>
+            </div>
+            <div class="total-cell">
+                <span>کۆی قەرز</span>
+                <strong class="c-red" id="live_debts">0</strong>
+            </div>
+            <div class="total-cell">
+                <span>سافی ماوە</span>
+                <strong class="c-gold" id="live_net">0</strong>
+            </div>
         </div>
 
-        <button class="save-btn" id="saveBtn" onclick="saveEntry()">پاشەکەوتکردن بە کات و بەرواری ئێستا</button>
+        <button type="button" class="btn-primary" id="saveBtn" onclick="saveEntry()">پاشەکەوتکردن</button>
     </div>
 
     <div class="card">
-        <div class="section-header">
-            <span class="gold">تۆمارەکان بەپێی ڕۆژ</span>
-            <span id="rowCount" style="color:var(--muted); font-size:0.8rem;">0 تۆمار</span>
+        <div class="group-title">
+            <span>تۆمارەکان</span>
+            <span id="rowCount" style="font-weight: 500;">0 تۆمار</span>
         </div>
 
-        <div class="filter-bar">
-            <div class="quick-filters">
-                <button type="button" class="chip-btn active" id="btnAll" onclick="setFilterMode('all')">هەموو ڕۆژەکان</button>
-                <button type="button" class="chip-btn" id="btnToday" onclick="setFilterMode('today')">ئەمڕۆ</button>
-                <button type="button" class="chip-btn" id="btnYesterday" onclick="setFilterMode('yesterday')">دوێنێ</button>
-            </div>
-            <div class="date-picker-row">
-                <input type="date" id="filterDate" onchange="setCustomDate(this.value)">
-            </div>
+        <div class="filter-row">
+            <button type="button" class="chip active" id="btnAll" onclick="setFilterMode('all')">هەموو</button>
+            <button type="button" class="chip" id="btnToday" onclick="setFilterMode('today')">ئەمڕۆ</button>
+            <button type="button" class="chip" id="btnYesterday" onclick="setFilterMode('yesterday')">دوێنێ</button>
         </div>
 
-        <div class="day-summary" id="daySummary">
-            <span>کۆی سافی پیشاندراو: <strong class="gold" dir="ltr" id="filteredNet">0</strong></span>
-            <span>کۆی بەردەست: <strong class="green" dir="ltr" id="filteredAssets">0</strong></span>
-            <span>کۆی قەرز: <strong class="red" dir="ltr" id="filteredDebts">0</strong></span>
+        <input type="date" id="filterDate" onchange="setCustomDate(this.value)">
+
+        <div class="day-box">
+            <span>سافی: <strong class="c-gold" id="filteredNet">0</strong></span>
+            <span>بەردەست: <strong class="c-green" id="filteredAssets">0</strong></span>
+            <span>قەرز: <strong class="c-red" id="filteredDebts">0</strong></span>
         </div>
 
-        <div id="history"><div class="log-meta">چاوەڕوانبە...</div></div>
+        <div id="history">
+            <div class="entry-sub">چاوەڕوانبە...</div>
+        </div>
 
-        <button class="sync-btn" id="syncBtn" onclick="exportAndClear()">
-            ⬇ داگرتنی هەموو تۆمارەکان بۆ لاپتۆپ (CSV) و سڕینەوەی کڵاود
+        <button type="button" class="btn-secondary" id="syncBtn" onclick="exportAndClear()">
+            داگرتنی CSV و پاککردنەوەی کڵاود
         </button>
     </div>
 
@@ -413,8 +554,8 @@
         const fmt = n => Number(n || 0).toLocaleString('en-US');
 
         let allLogs = [];
-        let filterMode = 'all'; // 'all' | 'today' | 'yesterday' | 'custom'
-        let selectedDateStr = ''; // YYYY-MM-DD in local time
+        let filterMode = 'all';
+        let selectedDateStr = '';
 
         function toLocalDateKey(dateInput) {
             const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
@@ -427,7 +568,7 @@
         function updateLiveClock() {
             const now = new Date();
             document.getElementById('liveClock').textContent =
-                `${toLocalDateKey(now)} | ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+                `${toLocalDateKey(now)} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
         }
 
         function escapeHtml(str) {
@@ -442,27 +583,27 @@
         function showToast(msg, isError = false) {
             const t = document.getElementById('toast');
             t.textContent = msg;
-            t.style.background = isError ? '#ef4444' : '#22c55e';
-            t.style.color = isError ? '#fff' : '#000';
+            t.style.borderColor = isError ? 'var(--red)' : 'var(--green)';
+            t.style.color = isError ? 'var(--red)' : 'var(--green)';
             t.style.display = 'block';
             clearTimeout(t._timer);
-            t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+            t._timer = setTimeout(() => { t.style.display = 'none'; }, 2600);
         }
 
         function addRow(containerId, placeholderText) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
-            row.className = 'dyn-row';
+            row.className = 'extra-row';
             row.innerHTML = `
                 <input type="text" class="item-name" placeholder="${escapeHtml(placeholderText)}">
                 <input type="number" step="any" inputmode="decimal" class="item-amount" placeholder="بڕ" oninput="calc()">
-                <button type="button" class="rm-btn" aria-label="سڕینەوە" onclick="this.parentElement.remove(); calc();">✕</button>
+                <button type="button" class="btn-remove" aria-label="سڕینەوە" onclick="this.parentElement.remove(); calc();">✕</button>
             `;
             container.appendChild(row);
         }
 
         function getListItems(containerId) {
-            const rows = document.querySelectorAll(`#${containerId} .dyn-row`);
+            const rows = document.querySelectorAll(`#${containerId} .extra-row`);
             const items = [];
             rows.forEach(row => {
                 const name = row.querySelector('.item-name').value.trim();
@@ -475,13 +616,13 @@
         }
 
         function resetForm() {
-            ['fastpay', 'quickpay', 'cash', 'fastpay_debt', 'quickpay_debt', 'note'].forEach(id => {
+            ['fastpay', 'quickpay', 'cash', 'fastpay_debt', 'quickpay_debt', 'asia_debt', 'note'].forEach(id => {
                 document.getElementById(id).value = '';
             });
             document.getElementById('extraCashList').innerHTML = '';
             document.getElementById('extraDebtsList').innerHTML = '';
             addRow('extraCashList', 'ناو یان سەرچاوە');
-            addRow('extraDebtsList', 'ناوی قەرزدار');
+            addRow('extraDebtsList', 'ناوی کەسەکە');
             calc();
         }
 
@@ -490,7 +631,7 @@
             const extraDebtSum = getListItems('extraDebtsList').reduce((sum, x) => sum + x.amount, 0);
 
             const assets = numVal('fastpay') + numVal('quickpay') + numVal('cash') + extraCashSum;
-            const debts = numVal('fastpay_debt') + numVal('quickpay_debt') + extraDebtSum;
+            const debts = numVal('fastpay_debt') + numVal('quickpay_debt') + numVal('asia_debt') + extraDebtSum;
             const net = assets - debts;
 
             document.getElementById('live_assets').textContent = fmt(assets);
@@ -514,7 +655,7 @@
             } else if (mode === 'yesterday') {
                 selectedDateStr = toLocalDateKey(yesterday);
                 document.getElementById('filterDate').value = selectedDateStr;
-            } else if (mode === 'all') {
+            } else {
                 selectedDateStr = '';
                 document.getElementById('filterDate').value = '';
             }
@@ -554,20 +695,21 @@
             const cash = numVal('cash');
             const fpDebt = numVal('fastpay_debt');
             const qpDebt = numVal('quickpay_debt');
+            const asiaDebt = numVal('asia_debt');
 
             const totalAssets = fp + qp + cash + extraCashSum;
-            const totalDebts = fpDebt + qpDebt + extraDebtSum;
+            const totalDebts = fpDebt + qpDebt + asiaDebt + extraDebtSum;
             const netBalance = totalAssets - totalDebts;
-            const nowIso = new Date().toISOString();
 
             const { error } = await db.from('daily_logs').insert([{
-                created_at: nowIso,
+                created_at: new Date().toISOString(),
                 fastpay: fp,
                 quickpay: qp,
                 cash: cash,
                 extra_cash_list: extraCash,
                 fastpay_debt: fpDebt,
                 quickpay_debt: qpDebt,
+                asia_debt: asiaDebt,
                 extra_debts_list: extraDebts,
                 total_assets: totalAssets,
                 total_debts: totalDebts,
@@ -576,7 +718,7 @@
             }]);
 
             btn.disabled = false;
-            btn.textContent = 'پاشەکەوتکردن بە کات و بەرواری ئێستا';
+            btn.textContent = 'پاشەکەوتکردن';
 
             if (error) {
                 showToast('هەڵە: ' + error.message, true);
@@ -584,18 +726,18 @@
             }
 
             resetForm();
-            showToast('بە کات و بەرواری ئێستا پاشەکەوت کرا!');
+            showToast('پاشەکەوت کرا');
             await loadHistory();
         }
 
         async function deleteEntry(id) {
-            if (!confirm('دڵنیایت لە سڕینەوەی ئەم تۆمارە؟')) return;
+            if (!confirm('ئەم تۆمارە بسڕدرێتەوە؟')) return;
             const { error } = await db.from('daily_logs').delete().eq('id', id);
             if (error) {
-                showToast('هەڵە لە سڕینەوە: ' + error.message, true);
+                showToast('هەڵە: ' + error.message, true);
                 return;
             }
-            showToast('تۆمارەکە سڕایەوە');
+            showToast('سڕایەوە');
             await loadHistory();
         }
 
@@ -614,38 +756,37 @@
             const container = document.getElementById('history');
             if (!visible.length) {
                 const msg = filterMode === 'all'
-                    ? 'کڵاود بەتاڵە و ئامادەیە بۆ تۆماری نوێ.'
-                    : `هیچ تۆمارێک بۆ بەرواری ${escapeHtml(selectedDateStr)} نەدۆزرایەوە.`;
-                container.innerHTML = `<div class="log-meta">${msg}</div>`;
+                    ? 'هیچ تۆمارێک نییە.'
+                    : `هیچ تۆمارێک نییە بۆ ${escapeHtml(selectedDateStr)}.`;
+                container.innerHTML = `<div class="entry-sub">${msg}</div>`;
                 return;
             }
 
             container.innerHTML = visible.map(r => {
                 const dObj = new Date(r.created_at);
-                const dateLabel = toLocalDateKey(dObj);
-                const timeLabel = dObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const stamp = `${toLocalDateKey(dObj)} • ${dObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
 
                 const cashTags = (r.extra_cash_list || []).map(i =>
-                    `<span class="tag cash-tag">+ ${escapeHtml(i.name)}: ${fmt(i.amount)}</span>`
+                    `<span class="tag plus">+ ${escapeHtml(i.name)}: ${fmt(i.amount)}</span>`
                 ).join('');
                 const debtTags = (r.extra_debts_list || []).map(i =>
-                    `<span class="tag debt-tag">- ${escapeHtml(i.name)}: ${fmt(i.amount)}</span>`
+                    `<span class="tag minus">- ${escapeHtml(i.name)}: ${fmt(i.amount)}</span>`
                 ).join('');
 
                 return `
-                    <div class="log-item">
+                    <div class="entry">
                         <div>
-                            <div class="log-meta" dir="ltr" style="text-align:right;">${escapeHtml(dateLabel)} • ${escapeHtml(timeLabel)}${r.note ? ' — ' + escapeHtml(r.note) : ''}</div>
-                            <div class="log-details">
-                                سافی: <strong class="gold" dir="ltr">${fmt(r.net_balance)}</strong>
-                                <span style="color:#9ca3af; font-size:0.8rem;">(بەردەست: ${fmt(r.total_assets)} | قەرز: ${fmt(r.total_debts)})</span>
+                            <div class="entry-time">${escapeHtml(stamp)}${r.note ? ' • ' + escapeHtml(r.note) : ''}</div>
+                            <div class="entry-main">
+                                سافی: <strong class="c-gold" dir="ltr">${fmt(r.net_balance)}</strong>
+                                <span class="entry-sub"> (بەردەست: ${fmt(r.total_assets)} | قەرز: ${fmt(r.total_debts)})</span>
                             </div>
-                            <div class="log-meta">
-                                FP: ${fmt(r.fastpay)} | QP: ${fmt(r.quickpay)} | کاش: ${fmt(r.cash)} | قەرزی FP: ${fmt(r.fastpay_debt)} | قەرزی QP: ${fmt(r.quickpay_debt)}
+                            <div class="entry-sub">
+                                FP: ${fmt(r.fastpay)} · QP: ${fmt(r.quickpay)} · کاش: ${fmt(r.cash)} · قەرزی FP: ${fmt(r.fastpay_debt)} · QP: ${fmt(r.quickpay_debt)} · ئاسیا: ${fmt(r.asia_debt)}
                             </div>
-                            ${(cashTags || debtTags) ? `<div class="tag-list">${cashTags}${debtTags}</div>` : ''}
+                            ${(cashTags || debtTags) ? `<div class="tags">${cashTags}${debtTags}</div>` : ''}
                         </div>
-                        <button type="button" class="del-btn" onclick="deleteEntry(${Number(r.id)})">✕</button>
+                        <button type="button" class="btn-del" onclick="deleteEntry(${Number(r.id)})">✕</button>
                     </div>
                 `;
             }).join('');
@@ -659,14 +800,14 @@
                 .order('created_at', { ascending: false });
 
             if (error) {
-                statusEl.textContent = 'هەڵەی پەیوەندی';
-                statusEl.className = 'badge err';
-                document.getElementById('history').innerHTML = `<div class="log-meta">${escapeHtml(error.message)}</div>`;
+                statusEl.textContent = 'کێشە';
+                statusEl.className = 'pill err';
+                document.getElementById('history').innerHTML = `<div class="entry-sub">${escapeHtml(error.message)}</div>`;
                 return;
             }
 
-            statusEl.textContent = 'ئامادەیە';
-            statusEl.className = 'badge ok';
+            statusEl.textContent = 'ئامادە';
+            statusEl.className = 'pill ok';
             allLogs = data || [];
             renderLogs();
         }
@@ -682,15 +823,15 @@
 
             if (error) {
                 btn.disabled = false;
-                showToast('کێشە لە هێنانی داتا: ' + error.message, true);
+                showToast('هەڵە: ' + error.message, true);
                 return;
             }
             if (!data.length) {
                 btn.disabled = false;
-                showToast('هیچ تۆمارێک نییە، کڵاود بەتاڵە.', true);
+                showToast('کڵاود بەتاڵە', true);
                 return;
             }
-            if (!confirm(`داگرتنی ${data.length} تۆمار بۆ لاپتۆپ و سڕینەوەیان لە کڵاود؟`)) {
+            if (!confirm(`داگرتنی ${data.length} تۆمار و سڕینەوەیان لە کڵاود؟`)) {
                 btn.disabled = false;
                 return;
             }
@@ -698,7 +839,7 @@
             const headers = [
                 'id', 'date_local', 'time_local', 'created_at',
                 'fastpay', 'quickpay', 'cash', 'extra_cash_details', 'total_assets',
-                'fastpay_debt', 'quickpay_debt', 'extra_debts_details', 'total_debts',
+                'fastpay_debt', 'quickpay_debt', 'asia_debt', 'extra_debts_details', 'total_debts',
                 'net_balance', 'note'
             ];
 
@@ -740,18 +881,18 @@
             btn.disabled = false;
 
             if (delError) {
-                showToast('فایلەکە دابەزی بەڵام سڕینەوەی کڵاود سەرکەوتوو نەبوو: ' + delError.message, true);
+                showToast('فایل دابەزی بەڵام کڵاود پاک نەکرایەوە: ' + delError.message, true);
                 return;
             }
 
-            showToast(`${syncedIds.length} تۆمار پاشەکەوت کرا و کڵاود پاککرایەوە!`);
+            showToast(`${syncedIds.length} تۆمار دابەزی و کڵاود پاککرایەوە`);
             await loadHistory();
         }
 
         updateLiveClock();
         setInterval(updateLiveClock, 1000);
         addRow('extraCashList', 'ناو یان سەرچاوە');
-        addRow('extraDebtsList', 'ناوی قەرزدار');
+        addRow('extraDebtsList', 'ناوی کەسەکە');
         loadHistory();
     </script>
 </body>
